@@ -5,6 +5,8 @@ on:
       - main
     paths:
       - "resume.tex"
+      - "*.bib"
+      - ".github/workflows/compila.yml"
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,19 +17,17 @@ jobs:
     steps:
       - name: Set up Git repository
         uses: actions/checkout@v7
-      - name: GitHub Action for LaTeX
+      - name: Compila resume.tex
         uses: xu-cheng/latex-action@4.1.0
         with:
           root_file: "resume.tex"
           working_directory: .
-          continue_on_error: true
-          latexmk_use_lualatex: true
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Release PDF file
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: ${{ steps.tag.outputs.name }}
-          target_commitish: ${{ github.sha }}
-          name: Slide ${{ steps.tag.outputs.name }}
+          tag_name: latest
+          name: CV
           files: "resume.pdf"
           fail_on_unmatched_files: true
-          make_latest: false
+          make_latest: true
