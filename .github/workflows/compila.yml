@@ -6,6 +6,7 @@ on:
     paths:
       - "resume.tex"
       - "*.bib"
+      - "latexmkrc"
       - ".github/workflows/compila.yml"
   workflow_dispatch:
 permissions:
